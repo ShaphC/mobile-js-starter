@@ -1,5 +1,6 @@
 import React, { useContext, useState } from 'react';
-import { View, TextInput, Button, Text, Alert } from 'react-native';
+import { View, Button, Alert } from 'react-native';
+import { Text, TextInput } from 'react-native-paper';
 import { AuthContext } from '../context/AuthContext';
 
 export default function SignupScreen({ navigation }) {
@@ -17,26 +18,33 @@ export default function SignupScreen({ navigation }) {
 
   return (
     <View style={{ flex: 1, justifyContent: 'center', padding: 16 }}>
-      <Text style={{ fontSize: 24, marginBottom: 16 }}>Create Account</Text>
+      <Text variant="headlineMedium" style={{ marginBottom: 16 }}>
+        Create Account
+      </Text>
 
       <TextInput
-        placeholder="Email"
+        label="Email"
         value={email}
         onChangeText={setEmail}
-        autoCapitalize="none"
-        style={{ borderWidth: 1, marginBottom: 12, padding: 8 }}
+        mode="outlined"
+        style={{ marginBottom: 12 }}
       />
 
       <TextInput
-        placeholder="Password"
+        label="Password"
         value={password}
         onChangeText={setPassword}
         secureTextEntry
-        style={{ borderWidth: 1, marginBottom: 12, padding: 8 }}
+        mode="outlined"
+        style={{ marginBottom: 12 }}
       />
 
       <Button title="Sign Up" onPress={handleSignup} />
+
+      <View style={{ marginVertical: 12 }} />
+
       <Button title="Back to Login" onPress={() => navigation.goBack()} />
     </View>
   );
 }
+ 

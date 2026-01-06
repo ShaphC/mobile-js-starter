@@ -1,10 +1,11 @@
 import React from 'react';
-import { View, Text, Button } from 'react-native';
+import { View, Button } from 'react-native';
+import { Text } from 'react-native-paper';
 
 export default function MainScreen({ navigation }) {
   return (
-    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-      <Text style={{ fontSize: 24, marginBottom: 16 }}>
+    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', padding: 16 }}>
+      <Text variant="headlineMedium" style={{ marginBottom: 16 }}>
         Main App Screen
       </Text>
 
@@ -12,6 +13,8 @@ export default function MainScreen({ navigation }) {
         title="Go to Settings"
         onPress={() => navigation.navigate('Settings')}
       />
+
+      <View style={{ marginVertical: 8 }} />
 
       <Button
         title="Go to Paywall"
