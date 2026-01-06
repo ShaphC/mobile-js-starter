@@ -1,20 +1,39 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React, { useContext } from 'react';
+import { View, ActivityIndicator } from 'react-native';
+import { NavigationContainer, DefaultTheme as NavLightTheme, DarkTheme as NavDarkTheme } from '@react-navigation/native';
+import { Provider as PaperProvider } from 'react-native-paper';
 
-export default function App() {
+import { AuthProvider, AuthContext } from './context/AuthContext';
+import AuthStack from './navigation/AuthStack';
+import MainStack from './navigation/MainStack';
+
+function RootNavigator() {
+  const { user, loading } = useContext(AuthContext);
+
+  // Hardcoded for now — we’ll wire this to Settings later
+  const isDarkMode = false;
+
+  if (loading) {
+    return (
+      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+        <ActivityIndicator size="large" />
+      </View>
+    );
+  }
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <PaperProvider>
+      <NavigationContainer theme={isDarkMode ? NavDarkTheme : NavLightTheme}>
+        {user ? <MainStack /> : <AuthStack />}
+      </NavigationContainer>
+    </PaperProvider>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+export default function App() {
+  return (
+    <AuthProvider>
+      <RootNavigator />
+    </AuthProvider>
+  );
+}
