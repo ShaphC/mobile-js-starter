@@ -8,6 +8,8 @@ export default function SignupScreen({ navigation }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
+  const buttonTextBlue = '#007AFF';
+
   const handleSignup = async () => {
     try {
       await signup(email, password);
@@ -28,6 +30,9 @@ export default function SignupScreen({ navigation }) {
         onChangeText={setEmail}
         mode="outlined"
         style={{ marginBottom: 12 }}
+        outlineColor={buttonTextBlue}
+        activeOutlineColor={buttonTextBlue}
+        textColor={buttonTextBlue}
       />
 
       <TextInput
@@ -37,6 +42,9 @@ export default function SignupScreen({ navigation }) {
         secureTextEntry
         mode="outlined"
         style={{ marginBottom: 12 }}
+        outlineColor={buttonTextBlue}
+        activeOutlineColor={buttonTextBlue}
+        textColor={buttonTextBlue}
       />
 
       <Button title="Sign Up" onPress={handleSignup} />

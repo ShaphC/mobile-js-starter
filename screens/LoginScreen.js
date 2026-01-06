@@ -8,6 +8,8 @@ export default function LoginScreen({ navigation }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
+  const buttonTextBlue = '#007AFF';
+
   return (
     <View style={{ flex: 1, justifyContent: 'center', padding: 16 }}>
       <Text variant="headlineMedium" style={{ justifyContent: 'center', marginBottom: 16 }}>Login</Text>
@@ -18,6 +20,9 @@ export default function LoginScreen({ navigation }) {
         onChangeText={setEmail}
         mode="outlined"
         style={{ marginBottom: 12 }}
+        outlineColor={buttonTextBlue}
+        activeOutlineColor={buttonTextBlue}
+        textColor={buttonTextBlue}
       />
 
       <TextInput
@@ -27,6 +32,9 @@ export default function LoginScreen({ navigation }) {
         secureTextEntry
         mode="outlined"
         style={{ marginBottom: 12 }}
+        outlineColor={buttonTextBlue}
+        activeOutlineColor={buttonTextBlue}
+        textColor={buttonTextBlue}
       />
 
       <Button title="Login" onPress={() => login(email, password)} />
